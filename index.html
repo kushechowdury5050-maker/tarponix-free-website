@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TARPONIX Free — Free Discord Bot</title>
 <meta name="description" content="TARPONIX Free: halka free Discord bot. Antinuke, moderation, welcome, verify, level, giveaway, ticket.">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -108,14 +111,37 @@
     <p>Authorized Restore, Dashboard, Economy shoho shob feature Premium bot-e.</p>
     <a class="btn btn-free" href="https://tarponix-bot.netlify.app">
       <i data-lucide="crown"></i>Premium Bot Dekho</a>
+    <a class="btn btn-free" href="https://tarponix-bot.netlify.app/">
+      <i data-lucide="download"></i>Premium App Download</a>
   </section>
 
   <footer>
-    <span>Only Owner: HFX · Made by HFX</span>
+    <span>Only Owner: HFX · Made by HFX · <span id="siteVersion">v1.0.0</span> · Update asle ei link-ei auto update hobe</span>
     <span><a href="https://discord.gg/55SP4KngY">Discord Server</a> ·
           <a href="https://tarponix-bot.netlify.app">Premium</a></span>
   </footer>
 </div>
 <script>lucide.createIcons();</script>
+<script>
+// Auto update: version.json-e notun version asle page nijei latest load korbe.
+// Link (tarponixfree.bot.cd) kokhono change hobe na.
+(function(){
+  var CURRENT = "1.0.0";
+  function check(){
+    fetch("version.json?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !d.version) return;
+        var el = document.getElementById("siteVersion");
+        if(el) el.textContent = "v" + d.version;
+        if(d.version !== CURRENT && location.search.indexOf("v=" + d.version) === -1){
+          location.replace(location.pathname + "?v=" + d.version);
+        }
+      }).catch(function(){});
+  }
+  check();
+  setInterval(check, 5 * 60 * 1000);
+})();
+</script>
 <footer style="text-align:center;padding:24px;color:#94a3b8">Contact: <a href="mailto:support@tarponix.bot.cd" style="color:#22c55e">support@tarponix.bot.cd</a></footer></body>
 </html>
